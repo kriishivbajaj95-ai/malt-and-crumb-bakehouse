@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malt &amp; Crumb Bakehouse | Neighborhood Artisanal Bakery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            warm: '#F2E8DC',
+            espresso: '#3B2314',
+            cocoa: '#5C3D2E',
+            terracotta: '#C86D51',
+            terracottaDark: '#A8543B'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-cream text-espresso font-sans antialiased">
+
+  <!-- Navigation (Text-only wordmark as business does not have a logo) -->
+  <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur border-b border-espresso/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#home" class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-espresso">
+          Malt &amp; Crumb <span class="text-terracotta font-normal italic">Bakehouse</span>
+        </a>
+
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-cocoa">
+          <a href="#home" class="hover:text-terracotta transition">Home</a>
+          <a href="#about" class="hover:text-terracotta transition">About Us</a>
+          <a href="#menu" class="hover:text-terracotta transition">Menu</a>
+          <a href="#specials" class="hover:text-terracotta transition">Specials &amp; Reviews</a>
+          <a href="#contact" class="px-4 py-2 rounded-full bg-terracotta text-white hover:bg-terracottaDark transition">Order / Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-espresso hover:bg-warm focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2 border-t border-espresso/10 pt-3">
+        <a href="#home" class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-warm">Home</a>
+        <a href="#about" class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-warm">About Us</a>
+        <a href="#menu" class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-warm">Menu</a>
+        <a href="#specials" class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-warm">Specials &amp; Reviews</a>
+        <a href="#contact" class="mobile-link block px-3 py-2 rounded-md text-base font-medium bg-terracotta text-white text-center">Order / Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-b from-warm to-cream py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-terracotta/15 text-terracottaDark text-xs font-semibold tracking-wider uppercase">
+            Fresh from the Oven Every Morning at 8:00 AM
+          </span>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-espresso">
+            Small-Batch Sourdough &amp; Handcrafted Cakes, Made for Our Neighborhood.
+          </h1>
+          <p class="text-base sm:text-lg text-cocoa leading-relaxed max-w-2xl">
+            At Malt &amp; Crumb Bakehouse, we bake naturally leavened loaves, eggless celebration cakes, and crisp evening savories using stone-milled flour, cultured butter, and zero artificial preservatives.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a href="#menu" class="px-6 py-3 rounded-full bg-terracotta text-white font-medium hover:bg-terracottaDark shadow-sm transition">
+              Explore Daily Menu
+            </a>
+            <a href="#contact" class="px-6 py-3 rounded-full border border-espresso/30 text-espresso font-medium hover:bg-warm transition">
+              Request a Custom Cake
+            </a>
+          </div>
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-espresso/10 max-w-lg">
+            <div>
+              <p class="font-serif text-2xl font-bold text-espresso">36 hrs</p>
+              <p class="text-xs text-cocoa">Cold fermentation</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl font-bold text-espresso">100%</p>
+              <p class="text-xs text-cocoa">Eggless cake options</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl font-bold text-espresso">Daily</p>
+              <p class="text-xs text-cocoa">Small-batch bakes</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Bake Status Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl shadow-lg border border-espresso/10 p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between border-b border-espresso/10 pb-4">
+              <div>
+                <p class="text-xs uppercase tracking-widest text-terracotta font-semibold">Today's Oven Schedule</p>
+                <h2 class="font-serif text-2xl font-bold text-espresso mt-1">Fresh Out of the Deck</h2>
+              </div>
+              <span class="px-3 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800">Open Today</span>
+            </div>
+
+            <ul class="space-y-4 text-sm">
+              <li class="flex justify-between items-start">
+                <div>
+                  <p class="font-semibold text-espresso">Country Sourdough &amp; Multigrain</p>
+                  <p class="text-cocoa text-xs">Crusty hearth loaves, sliced on request</p>
+                </div>
+                <span class="font-semibold text-terracottaDark whitespace-nowrap">8:00 AM</span>
+              </li>
+              <li class="flex justify-between items-start">
+                <div>
+                  <p class="font-semibold text-espresso">Butter Croissants &amp; Cardamom Buns</p>
+                  <p class="text-cocoa text-xs">Laminated French-style morning pastries</p>
+                </div>
+                <span class="font-semibold text-terracottaDark whitespace-nowrap">9:30 AM</span>
+              </li>
+              <li class="flex justify-between items-start">
+                <div>
+                  <p class="font-semibold text-espresso">Savory Puffs &amp; Focaccia Squares</p>
+                  <p class="text-cocoa text-xs">Roasted garlic, rosemary &amp; spiced paneer</p>
+                </div>
+                <span class="font-semibold text-terracottaDark whitespace-nowrap">4:00 PM</span>
+              </li>
+              <li class="flex justify-between items-start">
+                <div>
+                  <p class="font-semibold text-espresso">Custom Celebration Cake Pickups</p>
+                  <p class="text-cocoa text-xs">Pre-order 24 hours in advance</p>
+                </div>
+                <span class="font-semibold text-terracottaDark whitespace-nowrap">All Day</span>
+              </li>
+            </ul>
+
+            <div class="bg-warm/70 rounded-xl p-4 text-xs text-cocoa flex items-center justify-between">
+              <span><strong>Walk-in Hours:</strong> Tue – Sun, 8:00 AM – 8:30 PM</span>
+              <a href="#contact" class="text-terracottaDark font-semibold underline ml-2">Pre-book</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-16 sm:py-20 bg-white border-y border-espresso/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div class="space-y-4">
+          <p class="text-xs font-semibold uppercase tracking-widest text-terracotta">Our Story</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">Honest Ingredients, Slow Craft, Warm Hospitality.</h2>
+          <p class="text-cocoa leading-relaxed">
+            Founded in 2023 by neighborhood baker Meera Nair, Malt &amp; Crumb began as a weekend home-oven project supplying sourdough loaves to twelve families on the same street. Today, our cozy storefront serves hundreds of regular neighbors every week.
+          </p>
+          <p class="text-cocoa leading-relaxed">
+            We believe good bread shouldn't need improvers or shelf-life enhancers. Every loaf is fermented slowly for deeper flavor and easier digestion, while our celebration cakes are frosted fresh to order with real dark couverture chocolate and seasonal fruit compotes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-6 rounded-2xl bg-cream border border-espresso/10">
+            <h3 class="font-serif text-lg font-bold text-espresso">Stone-Milled Grains</h3>
+            <p class="text-sm text-cocoa mt-2">Locally sourced whole wheat and organic unbleached flour for rich texture and aroma.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-cream border border-espresso/10">
+            <h3 class="font-serif text-lg font-bold text-espresso">Eggless Craft</h3>
+            <p class="text-sm text-cocoa mt-2">Dedicated vegetarian-friendly prep for our full range of celebration cakes and tea loaves.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-cream border border-espresso/10">
+            <h3 class="font-serif text-lg font-bold text-espresso">Zero Preservatives</h3>
+            <p class="text-sm text-cocoa mt-2">Baked fresh each morning in controlled batches so nothing ever sits on the shelf overnight.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-cream border border-espresso/10">
+            <h3 class="font-serif text-lg font-bold text-espresso">Custom Celebrations</h3>
+            <p class="text-sm text-cocoa mt-2">Personalized birthday, anniversary, and corporate dessert boxes tailored to your guest count.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Section -->
+  <section id="menu" class="py-16 sm:py-20 bg-cream">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="text-xs font-semibold uppercase tracking-widest text-terracotta">Our Menu</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-2">Baked Fresh, Priced Simply</h2>
+        <p class="text-cocoa mt-3 text-sm sm:text-base">Filter by category to browse our daily counter offerings and pre-order celebration cakes.</p>
+      </div>
+
+      <!-- Interactive Category Filter Buttons -->
+      <div class="flex flex-wrap justify-center gap-3 mt-8" role="tablist" aria-label="Menu Categories">
+        <button data-filter="all" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-espresso text-white transition">All Items</button>
+        <button data-filter="breads" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white text-espresso border border-espresso/20 hover:bg-warm transition">Artisan Breads</button>
+        <button data-filter="cakes" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white text-espresso border border-espresso/20 hover:bg-warm transition">Celebration Cakes</button>
+        <button data-filter="pastries" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white text-espresso border border-espresso/20 hover:bg-warm transition">Pastries &amp; Savories</button>
+      </div>
+
+      <!-- Menu Cards Grid -->
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+        <!-- Breads -->
+        <article class="menu-item bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm flex flex-col justify-between" data-category="breads">
+          <div>
+            <div class="flex justify-between items-start gap-2">
+              <h3 class="font-serif text-xl font-bold text-espresso">Classic Country Sourdough</h3>
+              <span class="font-semibold text-terracottaDark whitespace-nowrap">&#8377;260</span>
+            </div>
+            <span class="inline-block mt-2 text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-medium">Vegan &bull; 36-Hr Ferment</span>
+            <p class="text-sm text-cocoa mt-3">Caramelized blistered crust with an open, tangy crumb. Perfect for toast, sandwiches, and olive oil dips.</p>
+          </div>
+          <a href="#contact" onclick="prefillInquiry('Classic Country Sourdough')" class="mt-5 inline-block text-sm font-semibold text-terracotta hover:text-terracottaDark">Reserve a Loaf &rarr;</a>
+        </article>
+
+        <article class="menu-item bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm flex flex-col justify-between" data-category="breads">
+          <div>
+            <div class="flex justify-between items-start gap-2">
+              <h3 class="font-serif text-xl font-bold text-espresso">Roasted Garlic &amp; Rosemary Focaccia</h3>
+              <span class="font-semibold text-terracottaDark whitespace-nowrap">&#8377;220</span>
+            </div>
+            <span class="inline-block mt-2 text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-medium">Eggless &bull; Olive Oil</span>
+            <p class="text-sm text-cocoa mt-3">Pillowy dimpled slab finished with confit garlic cloves, fresh garden rosemary, and flaky sea salt.</p>
+          </div>
+          <a href="#contact" onclick="prefillInquiry('Roasted Garlic & Rosemary Focaccia')" class="mt-5 inline-block text-sm font-semibold text-terracotta hover:text-terracottaDark">Reserve a Slab &rarr;</a>
+        </article>
+
+        <article class="menu-item bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm flex flex-col justify-between" data-category="breads">
+          <div>
+            <div class="flex justify-between items-start gap-2">
+              <h3 class="font-serif text-xl font-bold text-espresso">Seeded Whole-Wheat Tin Loaf</h3>
+              <span class="font-semibold text-terracottaDark whitespace-nowrap">&#8377;180</span>
+            </div>
+            <span class="inline-block mt-2 text-xs px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-medium">100% Atta &bull; Daily Staple</span>
+            <p class="text-sm text-cocoa mt-3">Soft everyday sandwich loaf crusted with toasted flax, pumpkin, and sunflower seeds.</p>
+          </div>
+          <a href="#contact" onclick="prefillInquiry('Seeded Whole-Wheat Tin Loaf')" class="mt-5 inline-block text-sm font-semibold text-terracotta hover:text-terracottaDark">Reserve a Loaf &rarr;</a>
+        </article>
+
+        <!-- Cakes -->
+        <article class="menu-item bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm flex flex-col justify-between" data-category="cakes">
+          <div>
+            <div class="flex justify-between items-start gap-2">
+              <h3 class="font-serif text-xl font-bold text-espresso">Belgian 54% Dark Chocolate Truffle</h3>
+              <span class="font-semibold text-terracottaDark whitespace-nowrap">&#8377;950 / 500g</span>
+            </div>
+            <span class="inline-block mt-2 text-xs px-2.5 py-0.5 rounded-full bg-terracotta/15 text-terracottaDark font-medium">Bestseller &bull; Eggless</span>
+            <p class="text-sm text-cocoa mt-3">Moist cocoa sponge layered with silky dark couverture ganache. Available in 500g, 1kg, and 2kg sizes.</p>
+          </div>
+          <a href="#contact" onclick="prefillInquiry('Belgian Dark Chocolate Truffle Cake')" class="mt-5 inline-block text-sm font-semibold text-terracotta hover:text-terracottaDark">Order Custom Cake &rarr;</a>
+        </article>
+
+        <article class="menu-item bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm flex flex-col justify-between" data-category="cakes">
+          <div>
+            <div class="flex justify-between items-start gap-2">
+              <h3 class="font-serif text-xl font-bold text-espresso">Salted Caramel &amp; Hazelnut Praline</h3>
+              <span class="font-semibold text-terracottaDark whitespace-nowrap">&#8377;1,150 / 500g</span>
+            </div>
+            <span class="inline-block mt-2 text-xs px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-medium">24-Hr Pre-Order</span>
+            <p class="text-sm text-cocoa mt-3">Brown-butter vanilla sponge layered with house-made sea-salt caramel and crunchy roasted hazelnut praline.</p>
+          </div>
+          <a href="#contact" onclick="prefillInquiry('Salted Caramel & Hazelnut Praline Cake')" class="mt-5 inline-block text-sm font-semibold text-terracotta hover:text-terracottaDark">Order Custom Cake &rarr;</a>
+        </article>
+
+        <article class="menu-item bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm flex flex-col justify-between" data-category="cakes">
+          <div>
+            <div class="flex justify-between items-start gap-2">
+              <h3 class="font-serif text-xl font-bold text-espresso">Fresh Berry Mascarpone Tres Leches</h3>
+              <span class="font-semibold text-terracottaDark whitespace-nowrap">&#8377;1,050 / 500g</span>
+            </div>
+            <span class="inline-block mt-2 text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-medium">Eggless &bull; Light Sweet</span>
+            <p class="text-sm text-cocoa mt-3">Delicate milk-soaked sponge topped with whipped mascarpone cream and seasonal berry compote.</p>
+          </div>
+          <a href="#contact" onclick="prefillInquiry('Fresh Berry Mascarpone Tres Leches')" class="mt-5 inline-block text-sm font-semibold text-terracotta hover:text-terracottaDark">Order Custom Cake &rarr;</a>
+        </article>
+
+        <!-- Pastries & Savories -->
+        <article class="menu-item bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm flex flex-col justify-between" data-category="pastries">
+          <div>
+            <div class="flex justify-between items-start gap-2">
+              <h3 class="font-serif text-xl font-bold text-espresso">Cultured Butter Croissant</h3>
+              <span class="font-semibold text-terracottaDark whitespace-nowrap">&#8377;150</span>
+            </div>
+            <span class="inline-block mt-2 text-xs px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-medium">Morning Batch</span>
+            <p class="text-sm text-cocoa mt-3">Crisp honeycomb-layered pastry laminated with European-style cultured butter. Best paired with filter coffee.</p>
+          </div>
+          <a href="#contact" onclick="prefillInquiry('Cultured Butter Croissants')" class="mt-5 inline-block text-sm font-semibold text-terracotta hover:text-terracottaDark">Inquire for Box of 6 &rarr;</a>
+        </article>
+
+        <article class="menu-item bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm flex flex-col justify-between" data-category="pastries">
+          <div>
+            <div class="flex justify-between items-start gap-2">
+              <h3 class="font-serif text-xl font-bold text-espresso">Jaggery &amp; Cardamom Brioche Knot</h3>
+              <span class="font-semibold text-terracottaDark whitespace-nowrap">&#8377;140</span>
+            </div>
+            <span class="inline-block mt-2 text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-medium">Eggless &bull; House Signature</span>
+            <p class="text-sm text-cocoa mt-3">Soft braided bun swirled with freshly crushed green cardamom, cinnamon, and organic palm jaggery.</p>
+          </div>
+          <a href="#contact" onclick="prefillInquiry('Jaggery & Cardamom Brioche Knots')" class="mt-5 inline-block text-sm font-semibold text-terracotta hover:text-terracottaDark">Inquire for Box of 6 &rarr;</a>
+        </article>
+
+        <article class="menu-item bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm flex flex-col justify-between" data-category="pastries">
+          <div>
+            <div class="flex justify-between items-start gap-2">
+              <h3 class="font-serif text-xl font-bold text-espresso">Smoked Paneer &amp; Herb Puff</h3>
+              <span class="font-semibold text-terracottaDark whitespace-nowrap">&#8377;110</span>
+            </div>
+            <span class="inline-block mt-2 text-xs px-2.5 py-0.5 rounded-full bg-terracotta/15 text-terracottaDark font-medium">4:00 PM Evening Snack</span>
+            <p class="text-sm text-cocoa mt-3">Flaky all-butter puff pastry stuffed with slow-roasted spiced malai paneer and caramelized onions.</p>
+          </div>
+          <a href="#contact" onclick="prefillInquiry('Smoked Paneer & Herb Puffs')" class="mt-5 inline-block text-sm font-semibold text-terracotta hover:text-terracottaDark">Reserve Evening Tray &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specials & Customer Testimonials -->
+  <section id="specials" class="py-16 sm:py-20 bg-warm/60 border-y border-espresso/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-terracotta">Neighborhood Love</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">What Our Regulars Say</h2>
+        </div>
+        <p class="text-sm text-cocoa max-w-md">Weekend Tasting Box (2 Croissants + 1 Focaccia + 2 Cardamom Knots) available every Saturday &amp; Sunday at &#8377;599.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <blockquote class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm">
+          <p class="text-terracotta text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <p class="text-sm text-cocoa leading-relaxed">"Their country sourdough is easily the best within five kilometers. We pick up a fresh loaf every Saturday morning and it never lasts past Sunday lunch."</p>
+          <footer class="mt-4 pt-3 border-t border-espresso/10 text-xs font-semibold text-espresso">Ananya Deshmukh &mdash; Neighborhood Regular</footer>
+        </blockquote>
+
+        <blockquote class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm">
+          <p class="text-terracotta text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <p class="text-sm text-cocoa leading-relaxed">"Ordered a 1.5 kg eggless Belgian chocolate cake for my mother's 60th birthday. Balanced sweetness, gorgeous minimal finish, and ready right on time."</p>
+          <footer class="mt-4 pt-3 border-t border-espresso/10 text-xs font-semibold text-espresso">Rohan Kulkarni &mdash; Custom Cake Client</footer>
+        </blockquote>
+
+        <blockquote class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm">
+          <p class="text-terracotta text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <p class="text-sm text-cocoa leading-relaxed">"The cardamom jaggery knots and evening paneer puffs are our office team's favorite Friday treat. Always crisp, warm, and generously filled."</p>
+          <footer class="mt-4 pt-3 border-t border-espresso/10 text-xs font-semibold text-espresso">Priya Menon &mdash; Local Studio Lead</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Custom Order Form -->
+  <section id="contact" class="py-16 sm:py-20 bg-cream">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <!-- Info Column -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-terracotta">Visit or Pre-Order</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">Get in Touch</h2>
+            <p class="text-cocoa text-sm sm:text-base mt-3">
+              Planning a birthday cake, corporate pastry box, or reserving your weekend sourdough? Send us an inquiry and we will confirm availability within 2 hours.
+            </p>
+          </div>
+
+          <div class="space-y-4 bg-white p-6 rounded-2xl border border-espresso/10 text-sm">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-terracotta font-semibold">Bakery Address</p>
+              <p class="text-espresso font-medium mt-1">Shop 4, Ground Floor, 12th Main Road, HAL 2nd Stage, Indiranagar, Bengaluru 560038</p>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-wider text-terracotta font-semibold">Hours</p>
+              <p class="text-espresso font-medium mt-1">Tuesday – Sunday: 8:00 AM – 8:30 PM (Closed Mondays)</p>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-wider text-terracotta font-semibold">Phone &amp; Email</p>
+              <p class="text-espresso font-medium mt-1">
+                <a href="tel:+919845012345" class="hover:text-terracotta underline">+91 98450 12345</a> &bull;
+                <a href="mailto:orders@maltandcrumb.in" class="hover:text-terracotta underline">orders@maltandcrumb.in</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Column -->
+        <div class="lg:col-span-7">
+          <form id="order-form" class="bg-white rounded-2xl p-6 sm:p-8 border border-espresso/10 shadow-sm space-y-5" novalidate>
+            <h3 class="font-serif text-2xl font-bold text-espresso">Custom Order &amp; Reservation Inquiry</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="customer-name" class="block text-xs font-semibold uppercase tracking-wider text-cocoa mb-1">Your Name *</label>
+                <input type="text" id="customer-name" required placeholder="e.g., Aarav Sharma"
+                  class="w-full rounded-xl border border-espresso/20 px-4 py-2.5 text-sm focus:outline-none focus:border-terracotta" />
+              </div>
+              <div>
+                <label for="customer-phone" class="block text-xs font-semibold uppercase tracking-wider text-cocoa mb-1">Phone Number *</label>
+                <input type="tel" id="customer-phone" required placeholder="e.g., 98450 00000"
+                  class="w-full rounded-xl border border-espresso/20 px-4 py-2.5 text-sm focus:outline-none focus:border-terracotta" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="order-type" class="block text-xs font-semibold uppercase tracking-wider text-cocoa mb-1">Inquiry Type</label>
+                <select id="order-type" class="w-full rounded-xl border border-espresso/20 px-4 py-2.5 text-sm bg-white focus:outline-none focus:border-terracotta">
+                  <option value="Custom Celebration Cake">Custom Celebration Cake</option>
+                  <option value="Daily Sourdough / Bread Reserve">Daily Sourdough / Bread Reserve</option>
+                  <option value="Pastry Box / Office Catering">Pastry Box / Office Catering</option>
+                  <option value="General Question">General Question</option>
+                </select>
+              </div>
+              <div>
+                <label for="pickup-date" class="block text-xs font-semibold uppercase tracking-wider text-cocoa mb-1">Preferred Pickup Date *</label>
+                <input type="date" id="pickup-date" required
+                  class="w-full rounded-xl border border-espresso/20 px-4 py-2.5 text-sm focus:outline-none focus:border-terracotta" />
+              </div>
+            </div>
+
+            <div>
+              <label for="order-notes" class="block text-xs font-semibold uppercase tracking-wider text-cocoa mb-1">Item Details / Flavor / Dietary Notes *</label>
+              <textarea id="order-notes" rows="3" required placeholder="Tell us the cake weight, flavor, message on cake, or loaf quantity..."
+                class="w-full rounded-xl border border-espresso/20 px-4 py-2.5 text-sm focus:outline-none focus:border-terracotta"></textarea>
+            </div>
+
+            <div id="form-error" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-3 text-sm"></div>
+            <div id="form-success" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-4 text-sm"></div>
+
+            <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-full bg-terracotta text-white font-semibold hover:bg-terracottaDark transition shadow-sm">
+              Send Inquiry
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-espresso text-cream/80 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div>
+        <p class="font-serif text-lg font-bold text-white">Malt &amp; Crumb Bakehouse</p>
+        <p class="text-xs text-cream/60 mt-1">Small-batch neighborhood bakery &bull; Bengaluru</p>
+      </div>
+      <div class="flex space-x-6 text-xs">
+        <a href="#home" class="hover:text-white">Home</a>
+        <a href="#about" class="hover:text-white">About</a>
+        <a href="#menu" class="hover:text-white">Menu</a>
+        <a href="#contact" class="hover:text-white">Contact</a>
+      </div>
+      <p class="text-xs text-cream/60">&copy; 2026 Malt &amp; Crumb Bakehouse. Website built by Kriishiv Bajaj.</p>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Mobile Navigation Toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Interactive Menu Category Filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const menuItems = document.querySelectorAll('.menu-item');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter');
+
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-espresso', 'text-white');
+          b.classList.add('bg-white', 'text-espresso', 'border', 'border-espresso/20');
+        });
+        btn.classList.add('bg-espresso', 'text-white');
+        btn.classList.remove('bg-white', 'text-espresso', 'border', 'border-espresso/20');
+
+        menuItems.forEach(item => {
+          const cat = item.getAttribute('data-category');
+          if (selected === 'all' || cat === selected) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Helper to prefill form when clicking an item CTA
+    function prefillInquiry(itemName) {
+      const notes = document.getElementById('order-notes');
+      notes.value = `I would like to inquire about ordering: ${itemName}. `;
+      notes.focus();
+    }
+
+    // Form Validation & Instant Confirmation
+    const orderForm = document.getElementById('order-form');
+    const formError = document.getElementById('form-error');
+    const formSuccess = document.getElementById('form-success');
+
+    orderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formError.classList.add('hidden');
+      formSuccess.classList.add('hidden');
+
+      const name = document.getElementById('customer-name').value.trim();
+      const phone = document.getElementById('customer-phone').value.trim();
+      const type = document.getElementById('order-type').value;
+      const date = document.getElementById('pickup-date').value;
+      const notes = document.getElementById('order-notes').value.trim();
+
+      if (!name || !phone || !date || !notes) {
+        formError.textContent = 'Please fill in all required fields (Name, Phone, Preferred Pickup Date, and Item Details).';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      formSuccess.innerHTML = `<strong>Thank you, ${name}!</strong> Your inquiry for <strong>${type}</strong> (Pickup: ${date}) has been recorded. Our baker will call you at <strong>${phone}</strong> shortly to confirm.`;
+      formSuccess.classList.remove('hidden');
+      orderForm.reset();
+    });
+  </script>
+</body>
+</html>
